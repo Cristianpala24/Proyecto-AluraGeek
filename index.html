@@ -1,50 +1,27 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Challenge Alura Geek</title>
-    <link rel="stylesheet" href="/styles css/style.css">
-    <link rel="stylesheet" href="/styles css/reset.css">
-    <link rel="stylesheet" href="/styles css/responsive.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alura Geek · Catálogo</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; object-src 'none'; base-uri 'self'">
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="js/app.js"></script>
 </head>
 <body>
-    <header>
-        <h1>&#10084;&#65039; &#128187; Alura Geek &#128187; &#10084;&#65039;</h1>
-    </header>
-    <main>
-        <section class="productos">
-            <h2 class="misProductos">MIS PRODUCTOS:</h2>
-            <div class="cards">
-                <div class="card-container--info">
-                    
-                    <ul data-lista></ul>
-                </div>
-            </div>
-        </section>
-        <section class="formulario">
-            <form data-formulario>
-                <h2>AGREGAR PRODUCTO:</h2>
-                <label for="nombreProducto">Nombre:</label>
-                <input type="text" id="nombreProducto" name="nombreProducto" required data-nombreProducto>
-                <label for="precioProducto">Precio:</label>
-                <input type="number" id="precioProducto" name="precioProducto" required data-precioProducto>
-                <label for="imagenProducto">Imagen:</label>
-                <input type="text" id="imagenProducto" name="imagenProducto" required data-imagenProducto>
-                <button type="submit" data-action="enviar">Enviar</button>
-                <button type="reset" data-action="limpiar">Limpiar</button>
-            </form>
-        </section>
-    </main>
-    <footer class="footer">
-        <p>&copy; Alura Geek Cristian Palacio</p>
-    </footer>
-    <script src="./js/conexionAPI.js" type="module"></script>
-    <script src="./js/eliminarProducto.js" type="module"></script>
-    <script src="./js/crearProducto.js" type="module"></script>
-    <script src="./js/mostrarCards.js" type="module"></script>
+  <header><h1>Alura Geek</h1><input type="search" id="buscar" placeholder="Buscar producto" aria-label="Buscar producto"></header>
+  <main>
+    <section><h2>Mis productos <small id="total"></small></h2><ul id="lista"></ul><p id="vacio" hidden>No hay productos para mostrar.</p></section>
+    <aside><h2 id="titulo-form">Agregar producto</h2>
+      <form id="formulario">
+        <label>Nombre<input name="nombre" maxlength="60" required></label>
+        <label>Precio (USD)<input name="precio" type="number" min="0.01" step="0.01" required></label>
+        <label>URL de la imagen (https)<input name="imagen" type="url" pattern="https://.*" required></label>
+        <button>Guardar</button><button type="reset">Limpiar</button>
+      </form>
+      <p id="estado" role="status"></p>
+      <p><button id="exportar" type="button">Exportar catálogo (JSON)</button></p>
+    </aside>
+  </main>
+  <footer>© Alura Geek · Cristian Palacio</footer>
 </body>
 </html>
